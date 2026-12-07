@@ -231,7 +231,16 @@ function finding7IncidentAutoResolution() {
     assert.ok(source.includes("function computePlatformHealth(db, { applyIncidents = true } = {})"), "health calculation must support raw node state");
     assert.ok(source.includes("computePlatformHealth(db0, { applyIncidents: false })"), "automatic incident resolution must use node health before incident overlay");
     assert.ok(source.includes("existing.status = \"resolved\""), "automatic node incident must be marked resolved when a node returns");
-    console.log("PASS 7/7 automatic node incidents resolve from real node health");
+    console.log("PASS 7/8 automatic node incidents resolve from real node health");
+}
+
+function finding8ApiHostRouting() {
+    const nginx = fs.readFileSync(path.join(ROOT, "docker/nginx.conf.template"), "utf8");
+    assert.ok(nginx.includes("server_name api.richxguyy.com;"), "dedicated API host must be routed by Nginx");
+    assert.ok(nginx.includes("location = /healthz"), "API host must proxy the Node health probe");
+    assert.ok(nginx.includes("location /api/"), "API host must retain the /api prefix");
+    assert.ok(nginx.includes("proxy_pass http://127.0.0.1:3001;"), "API host must use the existing internal Node service");
+    console.log("PASS 8/8 dedicated API host routes health and /api to the existing service");
 }
 
 async function main() {
@@ -243,7 +252,8 @@ async function main() {
     await finding5ServiceWorker();
     await finding6QueryLogs();
     finding7IncidentAutoResolution();
-    console.log("ALL 7 CRITICAL FINDINGS PASSED");
+    finding8ApiHostRouting();
+    console.log("ALL 8 CRITICAL FINDINGS PASSED");
 }
 
 main().catch((err) => {
