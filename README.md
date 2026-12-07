@@ -243,6 +243,13 @@ Legacy routes are consolidated automatically:
 
 ## REST API
 
+The public API origin is `https://api.richxguyy.com`; endpoint paths retain the
+`/api` prefix. Browser pages use this origin automatically through
+`window.WS_API_BASE_URL` (PHP) or `WS_API_BASE_URL` (legacy single-page app).
+Credentialed cross-origin requests are restricted to the project web, status,
+API, and Render hosts. Additional trusted origins can be configured through the
+comma-separated `CORS_ALLOWED_ORIGINS` environment variable.
+
 API credentials must be sent in a request header:
 
 ```http
@@ -261,7 +268,7 @@ API keys in URL query strings are rejected. Do not append `key`, `token`, or
 ### Check one number
 
 ```bash
-curl "https://your-domain.com/api/v1/check?number=919999999999" \
+curl "https://api.richxguyy.com/api/v1/check?number=919999999999" \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
@@ -282,7 +289,7 @@ Example response:
 ### Batch check
 
 ```bash
-curl -X POST "https://your-domain.com/api/v1/batch-check" \
+curl -X POST "https://api.richxguyy.com/api/v1/batch-check" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{"numbers":["919999999999","918888888888"]}'
@@ -297,7 +304,7 @@ and PHP.
 ### Public status API
 
 ```bash
-curl https://your-domain.com/api/public-status
+curl https://api.richxguyy.com/api/public-status
 ```
 
 The response includes:
@@ -467,7 +474,7 @@ node --check sw.js
 Production health check:
 
 ```bash
-curl --fail https://your-domain.com/api/public-status
+curl --fail https://api.richxguyy.com/api/public-status
 ```
 
 ---
