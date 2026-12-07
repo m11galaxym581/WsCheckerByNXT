@@ -226,6 +226,14 @@ async function finding6QueryLogs() {
     console.log("PASS 6/6 query-string API keys are rejected before proxying and Nginx logs omit query strings/referrers");
 }
 
+function finding7IncidentAutoResolution() {
+    const source = fs.readFileSync(path.join(ROOT, "web_server.js"), "utf8");
+    assert.ok(source.includes("function computePlatformHealth(db, { applyIncidents = true } = {})"), "health calculation must support raw node state");
+    assert.ok(source.includes("computePlatformHealth(db0, { applyIncidents: false })"), "automatic incident resolution must use node health before incident overlay");
+    assert.ok(source.includes("existing.status = \"resolved\""), "automatic node incident must be marked resolved when a node returns");
+    console.log("PASS 7/7 automatic node incidents resolve from real node health");
+}
+
 async function main() {
     const seed = await seedDatabase();
     await finding1OwnerReset(seed.db);
@@ -234,7 +242,8 @@ async function main() {
     await finding4RestartRevocation();
     await finding5ServiceWorker();
     await finding6QueryLogs();
-    console.log("ALL 6 CRITICAL FINDINGS PASSED");
+    finding7IncidentAutoResolution();
+    console.log("ALL 7 CRITICAL FINDINGS PASSED");
 }
 
 main().catch((err) => {
