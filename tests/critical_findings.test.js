@@ -209,7 +209,7 @@ async function finding6QueryLogs() {
     const app = startApp();
     try {
         await waitReady(app);
-        const response = await fetch(`http://127.0.0.1:${PORT}/api/v1/check?key=AUDIT_FAKE_SECRET&number=919999999999`);
+        const response = await fetch(`http://127.0.0.1:${PORT}/api/ws/v1/check?key=AUDIT_FAKE_SECRET&number=919999999999`);
         assert.strictEqual(response.status, 400);
         const body = await response.text();
         assert.ok(!body.includes("AUDIT_FAKE_SECRET"));

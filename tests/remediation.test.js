@@ -114,7 +114,7 @@ async function waitReady(instance, port) {
                 const allowed = await fetch(`http://127.0.0.1:${port}/api/public-status`, { headers: { Origin: allowedOrigin } });
                 assert.strictEqual(allowed.headers.get("Access-Control-Allow-Origin"), allowedOrigin);
                 assert.strictEqual(allowed.headers.get("Access-Control-Allow-Credentials"), "true");
-                const preflight = await fetch(`http://127.0.0.1:${port}/api/v1/batch-check`, {
+                const preflight = await fetch(`http://127.0.0.1:${port}/api/ws/v1/batch-check`, {
                     method: "OPTIONS",
                     headers: {
                         Origin: allowedOrigin,
@@ -180,9 +180,11 @@ async function integrationTests() {
         for (const forbidden of ["passwordHash", "web_pass", "webhookSecret", "authSecret"]) assert.ok(!usersBody.includes(`"${forbidden}"`), forbidden);
         const malformed = await fetch(`http://127.0.0.1:${port}/api/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{" });
         assert.strictEqual(malformed.status, 400);
-        const noNode = await fetch(`http://127.0.0.1:${port}/api/v1/check?number=919999999999`, { headers: { Authorization: "Bearer invalid" } });
+        const noNode = await fetch(`http://127.0.0.1:${port}/api/ws/v1/check?number=919999999999`, { headers: { Authorization: "Bearer invalid" } });
         assert.strictEqual(noNode.status, 401);
-        const queryKey = await fetch(`http://127.0.0.1:${port}/api/v1/check?key=secret&number=919999999999`);
+        const legacyPath = await fetch(`http://127.0.0.1:${port}/api/v1/check?number=919999999999`, { headers: { Authorization: "Bearer invalid" } });
+        assert.strictEqual(legacyPath.status, 404);
+        const queryKey = await fetch(`http://127.0.0.1:${port}/api/ws/v1/check?key=secret&number=919999999999`);
         assert.strictEqual(queryKey.status, 400);
         const logout = await fetch(`http://127.0.0.1:${port}/api/logout`, { method: "POST", headers: { Cookie: `${first.auth}; ${first.csrf}`, "X-CSRF-Token": first.csrf.slice(first.csrf.indexOf("=") + 1) } });
         assert.strictEqual(logout.status, 200);

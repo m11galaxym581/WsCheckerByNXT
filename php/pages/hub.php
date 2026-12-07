@@ -73,7 +73,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
       <div class="hub-console-body">
         <div id="hero-pane-ws">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="mono small muted">GET api.richxguyy.com/api/v1/check</span>
+            <span class="mono small muted">GET api.richxguyy.com/api/ws/v1/check</span>
             <span class="badge badge-success">Baileys MD</span>
           </div>
           <pre class="code-block" style="margin: 0;">{
@@ -93,7 +93,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
 
         <div id="hero-pane-batch" class="hidden">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="mono small muted">POST api.richxguyy.com/api/v1/batch-check</span>
+            <span class="mono small muted">POST api.richxguyy.com/api/ws/v1/batch-check</span>
             <span class="badge badge-info">Up to 100 / POST</span>
           </div>
           <pre class="code-block" style="margin: 0;">{
@@ -186,7 +186,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
             </span>
             <div>
               <h3 class="card-title" style="font-size: 17px;">Developer API Hub</h3>
-              <div class="small mono muted">/api/v1/* · BLAZE- Keys</div>
+              <div class="small mono muted">/api/ws/v1/* · BLAZE- Keys</div>
             </div>
           </div>
           <span class="badge badge-success">Production Ready</span>
@@ -195,7 +195,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
           Integrate live number checks directly into CRM pipelines and scripts using scoped <span class="mono">BLAZE-</span> bearer keys, automatic expiring sub-keys, and SSRF-validated webhooks.
         </p>
         <ul class="hub-tool-list">
-          <li>Single check (<span class="mono">/api/v1/check</span>) &amp; 100-number concurrent <span class="mono">/batch-check</span></li>
+          <li>Single check (<span class="mono">/api/ws/v1/check</span>) &amp; 100-number concurrent <span class="mono">/batch-check</span></li>
           <li>600 req/min rate window per IP + interactive Explorer inside workspace</li>
           <li>Unified PostgreSQL usage metering, audit logging, and key revocation</li>
         </ul>
@@ -295,7 +295,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
           </div>
           <span class="badge badge-success">Live</span>
         </div>
-        <p class="small muted" style="margin: 12px 0 0;">JSON endpoints under <span class="mono">/api/v1/*</span> powered by <span class="mono">BLAZE-</span> bearer keys and webhook callbacks.</p>
+        <p class="small muted" style="margin: 12px 0 0;">JSON endpoints under <span class="mono">/api/ws/v1/*</span> powered by <span class="mono">BLAZE-</span> bearer keys and webhook callbacks.</p>
       </div>
       <div class="hub-tool-foot">
         <a href="/api-hub" class="btn btn-secondary btn-sm">API Reference</a>
@@ -403,7 +403,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
         <button type="button" class="hub-filter-pill" onclick="showHubCode('php', this)">PHP</button>
       </div>
 
-      <pre id="hub-code-block" class="code-block">curl "https://api.richxguyy.com/api/v1/check?number=919876543210" -H "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"</pre>
+      <pre id="hub-code-block" class="code-block">curl "https://api.richxguyy.com/api/ws/v1/check?number=919876543210" -H "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"</pre>
     </div>
 
     <div class="card">
@@ -425,7 +425,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
         <div class="crm-kv-row">
           <div>
             <div style="font-weight: 600;">PRO Tier</div>
-            <div class="small muted">Expanded batch limits, <span class="mono">/api/v1/*</span> keys, secondary tokens &amp; webhooks</div>
+            <div class="small muted">Expanded batch limits, <span class="mono">/api/ws/v1/*</span> keys, secondary tokens &amp; webhooks</div>
           </div>
           <span class="badge badge-success">PRO</span>
         </div>
@@ -519,10 +519,10 @@ function showHubCode(lang, btn) {
   document.querySelectorAll('.hub-code-tabs .hub-filter-pill').forEach(function (p) { p.classList.remove('active'); });
   if (btn) btn.classList.add('active');
   const snippets = {
-    curl: 'curl "https://api.richxguyy.com/api/v1/check?number=919876543210" -H "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"',
-    node: 'const res = await fetch("https://api.richxguyy.com/api/v1/check?number=919876543210", { headers: { Authorization: "Bearer BLAZE-YOUR_32_HEX_KEY" } });\nconst data = await res.json();\nconsole.log(data.exists, data.isBusiness, data.category);',
-    py: 'import requests\nr = requests.get("https://api.richxguyy.com/api/v1/check", params={"number": "919876543210"}, headers={"Authorization": "Bearer BLAZE-YOUR_32_HEX_KEY"})\nprint(r.json())',
-    php: '$json = file_get_contents("https://api.richxguyy.com/api/v1/check?number=919876543210", false, stream_context_create(["http" => ["header" => "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"]]));\n$data = json_decode($json, true);'
+    curl: 'curl "https://api.richxguyy.com/api/ws/v1/check?number=919876543210" -H "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"',
+    node: 'const res = await fetch("https://api.richxguyy.com/api/ws/v1/check?number=919876543210", { headers: { Authorization: "Bearer BLAZE-YOUR_32_HEX_KEY" } });\nconst data = await res.json();\nconsole.log(data.exists, data.isBusiness, data.category);',
+    py: 'import requests\nr = requests.get("https://api.richxguyy.com/api/ws/v1/check", params={"number": "919876543210"}, headers={"Authorization": "Bearer BLAZE-YOUR_32_HEX_KEY"})\nprint(r.json())',
+    php: '$json = file_get_contents("https://api.richxguyy.com/api/ws/v1/check?number=919876543210", false, stream_context_create(["http" => ["header" => "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"]]));\n$data = json_decode($json, true);'
   };
   const pre = document.getElementById('hub-code-block');
   if (pre) pre.textContent = snippets[lang] || snippets.curl;

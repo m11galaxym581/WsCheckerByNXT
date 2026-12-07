@@ -40,11 +40,11 @@ render_hub_start('Developer API Hub', $ctx, '/api-hub');
     <div class="card-header">
       <div>
         <h2 class="card-title">1. Single Number Verification</h2>
-        <p class="card-subtitle"><span class="mono">GET /api/v1/check</span></p>
+        <p class="card-subtitle"><span class="mono">GET /api/ws/v1/check</span></p>
       </div>
       <span class="badge badge-success">GET</span>
     </div>
-    <pre class="code-block">GET <?= e($wsUrl) ?>/api/v1/check?number=919876543210
+    <pre class="code-block">GET <?= e($wsUrl) ?>/api/ws/v1/check?number=919876543210
 Authorization: Bearer BLAZE-YOUR_KEY
 
 # Response 200 OK
@@ -63,11 +63,11 @@ Authorization: Bearer BLAZE-YOUR_KEY
     <div class="card-header">
       <div>
         <h2 class="card-title">2. Batch Number Verification</h2>
-        <p class="card-subtitle"><span class="mono">POST /api/v1/batch-check</span> (up to 100 unique numbers)</p>
+        <p class="card-subtitle"><span class="mono">POST /api/ws/v1/batch-check</span> (up to 100 unique numbers)</p>
       </div>
       <span class="badge badge-info">POST JSON</span>
     </div>
-    <pre class="code-block">POST <?= e($wsUrl) ?>/api/v1/batch-check
+    <pre class="code-block">POST <?= e($wsUrl) ?>/api/ws/v1/batch-check
 Content-Type: application/json
 Authorization: Bearer BLAZE-YOUR_KEY
 
@@ -91,7 +91,7 @@ Authorization: Bearer BLAZE-YOUR_KEY
   <div class="card-header">
     <div>
       <h2 class="card-title" style="font-size: 20px;">Status &amp; Error Codes</h2>
-      <p class="card-subtitle">Consistent JSON errors returned across <span class="mono">/api/v1/*</span> endpoints</p>
+      <p class="card-subtitle">Consistent JSON errors returned across <span class="mono">/api/ws/v1/*</span> endpoints</p>
     </div>
   </div>
   <div class="table-wrap">

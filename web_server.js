@@ -354,7 +354,7 @@ function startServer() {
     function requireCsrf(req, res, next) {
         const original = req.originalUrl || req.url || "";
         // Login-like endpoints must work before a CSRF cookie exists.
-        if (original.startsWith("/api/login") || original.startsWith("/api/register") || original.startsWith("/api/signup") || original.startsWith("/api/v1") || original.startsWith("/api/human-challenge")) return next();
+        if (original.startsWith("/api/login") || original.startsWith("/api/register") || original.startsWith("/api/signup") || original.startsWith("/api/ws/v1") || original.startsWith("/api/human-challenge")) return next();
         if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
         const cookies = parseCookies(req);
         const sent = req.headers['x-csrf-token'] || req.body?.csrfToken;
@@ -554,7 +554,7 @@ function startServer() {
             api: {
                 id: "api",
                 name: "Verification API & Engine",
-                description: "Express REST gateway and /api/v1 worker pipeline",
+                description: "Express REST gateway and /api/ws/v1 worker pipeline",
                 status: maint ? "maintenance" : "operational",
             },
             db: {
@@ -896,7 +896,7 @@ function startServer() {
     // ============================================================
     // 🔌 EXTERNAL B3AST API (FOR RESELLERS / OTHER SOFTWARES)
     // ============================================================
-    app.get("/api/v1/check", async (req, res) => {
+    app.get("/api/ws/v1/check", async (req, res) => {
         if (req.query.key) return res.status(400).json({ ok: false, error: "Do not put API keys in URLs. Use Authorization: Bearer <key> or X-API-Key." });
         const key = apiKeyFromRequest(req);
         const number = req.query.number;
@@ -950,7 +950,7 @@ function startServer() {
     });
 
 
-    app.post("/api/v1/batch-check", async (req, res) => {
+    app.post("/api/ws/v1/batch-check", async (req, res) => {
         const key = apiKeyFromRequest(req) || String(req.body?.key || "");
         const numbers = req.body?.numbers;
         if (!key || !Array.isArray(numbers)) return res.status(400).json({ ok:false, error:"API key and numbers[] required" });

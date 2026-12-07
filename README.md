@@ -268,7 +268,7 @@ API keys in URL query strings are rejected. Do not append `key`, `token`, or
 ### Check one number
 
 ```bash
-curl "https://api.richxguyy.com/api/v1/check?number=919999999999" \
+curl "https://api.richxguyy.com/api/ws/v1/check?number=919999999999" \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
@@ -289,7 +289,7 @@ Example response:
 ### Batch check
 
 ```bash
-curl -X POST "https://api.richxguyy.com/api/v1/batch-check" \
+curl -X POST "https://api.richxguyy.com/api/ws/v1/batch-check" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{"numbers":["919999999999","918888888888"]}'

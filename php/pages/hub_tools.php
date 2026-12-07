@@ -32,7 +32,7 @@ render_hub_start('Checkers Directory', $ctx, '/tools');
           <td><strong>WS Checker</strong></td>
           <td class="mono small">WhatsApp (Baileys MD)</td>
           <td class="small">Private paired nodes or shared opt-in pool + checkpoint resume</td>
-          <td class="small">JSON (<span class="mono">/api/v1/check</span>, <span class="mono">/batch-check</span>), TXT/CSV export, webhooks</td>
+          <td class="small">JSON (<span class="mono">/api/ws/v1/check</span>, <span class="mono">/batch-check</span>), TXT/CSV export, webhooks</td>
           <td><span class="badge badge-success">Live</span></td>
           <td class="num-col"><a href="/tools/ws-checker" class="btn btn-secondary btn-sm">Specs</a></td>
         </tr>

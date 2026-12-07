@@ -157,7 +157,7 @@ render_app_start('Account & API', $activeRoute ?? '/profile', $ctx);
     <div class="card-header">
       <div>
         <h2 class="card-title">REST API Keys</h2>
-        <p class="card-subtitle">Authenticate `/api/v1/check` and `/api/v1/batch-check`</p>
+        <p class="card-subtitle">Authenticate `/api/ws/v1/check` and `/api/ws/v1/batch-check`</p>
       </div>
       <a href="/docs" class="btn btn-ghost btn-sm">API Docs</a>
     </div>

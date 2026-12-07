@@ -47,14 +47,14 @@ The status page will automatically open a node incident after two minutes withou
 Single-check API keys must no longer be placed in URLs. Use either:
 
 ```http
-GET /api/v1/check?number=919999999999
+GET /api/ws/v1/check?number=919999999999
 Authorization: Bearer <API_KEY>
 ```
 
 or:
 
 ```http
-GET /api/v1/check?number=919999999999
+GET /api/ws/v1/check?number=919999999999
 X-API-Key: <API_KEY>
 ```
 
