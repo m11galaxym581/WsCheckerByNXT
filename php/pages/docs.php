@@ -4,8 +4,7 @@ declare(strict_types=1);
 $ctx = require_login();
 $user = $ctx['user'];
 $apiKey = (string)($user['apiKey'] ?? 'YOUR_API_KEY');
-$scheme = request_is_https() ? 'https' : 'http';
-$origin = !empty($_SERVER['HTTP_HOST']) ? ($scheme . '://' . $_SERVER['HTTP_HOST']) : 'https://richxguyy.com';
+$origin = api_origin();
 
 render_app_start('API Documentation', '/docs', $ctx);
 ?>
@@ -72,15 +71,15 @@ async function runApiTry() {
   const num = (document.getElementById('docs-number')?.value || '').trim();
   if (!key || !num) return window.toast('Enter both API Key and Phone Number', 'error');
   const url = '/api/v1/check?number=' + encodeURIComponent(num);
-  const full = location.origin + url;
+  const full = window.WS_API_BASE_URL + url;
   const codeBox = document.getElementById('docs-code');
   const respBox = document.getElementById('docs-response');
   if (codeBox) {
-    codeBox.textContent = 'curl "' + full + '" -H "Authorization: Bearer ' + key + '"\n\n# Node.js\nfetch("' + full + '", { headers: { "Authorization": "Bearer ' + key + '" } })\n\n# Python\nrequests.get("' + location.origin + '/api/v1/check", params={"number": "' + num + '"}, headers={"Authorization": "Bearer ' + key + '"})';
+    codeBox.textContent = 'curl "' + full + '" -H "Authorization: Bearer ' + key + '"\n\n# Node.js\nfetch("' + full + '", { headers: { "Authorization": "Bearer ' + key + '" } })\n\n# Python\nrequests.get("' + window.WS_API_BASE_URL + '/api/v1/check", params={"number": "' + num + '"}, headers={"Authorization": "Bearer ' + key + '"})';
   }
   if (respBox) respBox.textContent = 'Requesting...';
   try {
-    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + key } });
+    const r = await fetch(window.WS_API_BASE_URL + url, { credentials: 'include', headers: { Authorization: 'Bearer ' + key } });
     const d = await r.json();
     if (respBox) respBox.textContent = JSON.stringify(d, null, 2);
   } catch (e) {

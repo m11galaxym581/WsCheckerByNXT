@@ -20,6 +20,15 @@ function current_host(): string
     return (string)(preg_replace('/:\d+$/', '', $h) ?? '');
 }
 
+function api_origin(): string
+{
+    $host = current_host();
+    if (in_array($host, ['richxguyy.com', 'www.richxguyy.com', 'ws-checker.richxguyy.com', 'status.richxguyy.com', 'api.richxguyy.com'], true)) {
+        return 'https://api.richxguyy.com';
+    }
+    return (request_is_https() ? 'https' : 'http') . '://' . $host;
+}
+
 function is_hub_host(): bool
 {
     return in_array(current_host(), ['richxguyy.com', 'www.richxguyy.com'], true);

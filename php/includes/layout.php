@@ -98,7 +98,7 @@ function render_head(string $title, array $brand): void
     $accent = sanitize_hex_color($brand['primaryColor'] ?? '#16a34a', '#16a34a');
     $appName = (string)($brand['appName'] ?? 'WS CHECKER');
     $csrf = csrf_token();
-    $ver = '202612075';
+    $ver = '202612076';
     ?>
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -114,6 +114,10 @@ function render_head(string $title, array $brand): void
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    window.WS_API_BASE_URL = <?= json_encode(api_origin(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    window.WS_API_FALLBACK_ORIGIN = location.origin;
+  </script>
   <script>
     (function(){
       try {
@@ -136,7 +140,7 @@ function brand_logo_src(array $brand): string
     if (str_starts_with($logo, 'data:image/') || str_starts_with($logo, 'https://') || str_starts_with($logo, 'http://') || str_starts_with($logo, '/')) {
         return $logo;
     }
-    return '/assets/logo.png?v=202612075';
+    return '/assets/logo.png?v=202612076';
 }
 
 function render_public_start(string $title, array $ctx, string $activePath = '/'): void
@@ -192,7 +196,7 @@ function render_public_end(array $ctx): void
     </div>
   </footer>
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
-  <script src="/php-assets/app.js?v=202612075"></script>
+  <script src="/php-assets/app.js?v=202612076"></script>
 </body>
 </html>
 <?php
@@ -268,7 +272,7 @@ function render_hub_end(array $ctx): void
     </div>
   </footer>
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
-  <script src="/php-assets/app.js?v=202612075"></script>
+  <script src="/php-assets/app.js?v=202612076"></script>
 </body>
 </html>
 <?php
@@ -470,9 +474,9 @@ function render_app_end(array $ctx, array $scripts = []): void
   </div>
 
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
-  <script src="/php-assets/app.js?v=202612075"></script>
+  <script src="/php-assets/app.js?v=202612076"></script>
   <?php foreach ($scripts as $src): ?>
-    <script src="<?= e($src) ?>?v=202612075"></script>
+    <script src="<?= e($src) ?>?v=202612076"></script>
   <?php endforeach; ?>
 </body>
 </html>

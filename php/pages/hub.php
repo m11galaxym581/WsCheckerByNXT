@@ -73,7 +73,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
       <div class="hub-console-body">
         <div id="hero-pane-ws">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="mono small muted">GET ws-checker.richxguyy.com/api/v1/check</span>
+            <span class="mono small muted">GET api.richxguyy.com/api/v1/check</span>
             <span class="badge badge-success">Baileys MD</span>
           </div>
           <pre class="code-block" style="margin: 0;">{
@@ -93,7 +93,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
 
         <div id="hero-pane-batch" class="hidden">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="mono small muted">POST ws-checker.richxguyy.com/api/v1/batch-check</span>
+            <span class="mono small muted">POST api.richxguyy.com/api/v1/batch-check</span>
             <span class="badge badge-info">Up to 100 / POST</span>
           </div>
           <pre class="code-block" style="margin: 0;">{
@@ -156,7 +156,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
             </span>
             <div>
               <h3 class="card-title" style="font-size: 17px;">WS Checker</h3>
-              <div class="small mono muted">ws-checker.richxguyy.com</div>
+              <div class="small mono muted">api.richxguyy.com</div>
             </div>
           </div>
           <span class="badge badge-success">Live Engine</span>
@@ -232,7 +232,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
             <span class="hub-tool-ic"><?= icon('search') ?></span>
             <div>
               <h3 class="card-title">WS Checker</h3>
-              <div class="small mono muted">ws-checker.richxguyy.com</div>
+              <div class="small mono muted">api.richxguyy.com</div>
             </div>
           </div>
           <span class="badge badge-success">Live</span>
@@ -391,7 +391,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
       <div class="card-header">
         <div>
           <h2 class="card-title">API Integration Preview</h2>
-          <p class="card-subtitle">Trigger live checks directly via <span class="mono">ws-checker.richxguyy.com</span></p>
+          <p class="card-subtitle">Trigger live checks directly via <span class="mono">api.richxguyy.com</span></p>
         </div>
         <a href="/api-hub" class="btn btn-ghost btn-sm">Full Reference &rarr;</a>
       </div>
@@ -403,7 +403,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
         <button type="button" class="hub-filter-pill" onclick="showHubCode('php', this)">PHP</button>
       </div>
 
-      <pre id="hub-code-block" class="code-block">curl "https://ws-checker.richxguyy.com/api/v1/check?number=919876543210" -H "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"</pre>
+      <pre id="hub-code-block" class="code-block">curl "https://api.richxguyy.com/api/v1/check?number=919876543210" -H "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"</pre>
     </div>
 
     <div class="card">
@@ -454,7 +454,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
     <details>
       <summary>Why is WS Checker hosted on ws-checker.richxguyy.com instead of the root domain?</summary>
       <p>
-        Keeping <strong>richxguyy.com</strong> as <strong>The Blaze Checkers Hub</strong> and <strong>ws-checker.richxguyy.com</strong> as the dedicated WhatsApp workspace cleanly isolates session cookies, live dashboards, and API traffic as the suite expands.
+        Keeping <strong>richxguyy.com</strong> as <strong>The Blaze Checkers Hub</strong>, <strong>ws-checker.richxguyy.com</strong> as the dedicated WhatsApp workspace, and <strong>api.richxguyy.com</strong> as the public API origin cleanly isolates session cookies, live dashboards, and API traffic as the suite expands.
       </p>
     </details>
     <details>
@@ -485,7 +485,7 @@ render_hub_start('Verification Infrastructure & Checkers Suite', $ctx, '/');
       <img src="/assets/logo.svg?v=202612083" alt="The Blaze Checkers Hub" width="40" height="40" style="border-radius: 10px;">
       <div>
         <h2 class="card-title" style="font-size: 18px;">Ready to verify inside The Blaze workspace?</h2>
-        <p class="card-subtitle" style="margin-top: 4px;">Open your isolated workspace on <span class="mono">ws-checker.richxguyy.com</span>, pair a node, or connect via <span class="mono">/api/v1/check</span>.</p>
+        <p class="card-subtitle" style="margin-top: 4px;">Open your isolated workspace on <span class="mono">ws-checker.richxguyy.com</span>, pair a node, or connect via <span class="mono">api.richxguyy.com</span>.</p>
       </div>
     </div>
     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -519,10 +519,10 @@ function showHubCode(lang, btn) {
   document.querySelectorAll('.hub-code-tabs .hub-filter-pill').forEach(function (p) { p.classList.remove('active'); });
   if (btn) btn.classList.add('active');
   const snippets = {
-    curl: 'curl "https://ws-checker.richxguyy.com/api/v1/check?number=919876543210" -H "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"',
-    node: 'const res = await fetch("https://ws-checker.richxguyy.com/api/v1/check?number=919876543210", { headers: { Authorization: "Bearer BLAZE-YOUR_32_HEX_KEY" } });\nconst data = await res.json();\nconsole.log(data.exists, data.isBusiness, data.category);',
-    py: 'import requests\nr = requests.get("https://ws-checker.richxguyy.com/api/v1/check", params={"number": "919876543210"}, headers={"Authorization": "Bearer BLAZE-YOUR_32_HEX_KEY"})\nprint(r.json())',
-    php: '$json = file_get_contents("https://ws-checker.richxguyy.com/api/v1/check?number=919876543210", false, stream_context_create(["http" => ["header" => "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"]]));\n$data = json_decode($json, true);'
+    curl: 'curl "https://api.richxguyy.com/api/v1/check?number=919876543210" -H "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"',
+    node: 'const res = await fetch("https://api.richxguyy.com/api/v1/check?number=919876543210", { headers: { Authorization: "Bearer BLAZE-YOUR_32_HEX_KEY" } });\nconst data = await res.json();\nconsole.log(data.exists, data.isBusiness, data.category);',
+    py: 'import requests\nr = requests.get("https://api.richxguyy.com/api/v1/check", params={"number": "919876543210"}, headers={"Authorization": "Bearer BLAZE-YOUR_32_HEX_KEY"})\nprint(r.json())',
+    php: '$json = file_get_contents("https://api.richxguyy.com/api/v1/check?number=919876543210", false, stream_context_create(["http" => ["header" => "Authorization: Bearer BLAZE-YOUR_32_HEX_KEY"]]));\n$data = json_decode($json, true);'
   };
   const pre = document.getElementById('hub-code-block');
   if (pre) pre.textContent = snippets[lang] || snippets.curl;

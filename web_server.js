@@ -36,9 +36,43 @@ function startServer() {
     // Behind a reverse proxy (Render, Railway, nginx, Cloudflare) trust the first hop so
     // req.ip / rate-limits / login-lockouts see real client IPs, not the proxy's.
     if (process.env.TRUST_PROXY === "true" || config.isRailway || config.isRender) app.set("trust proxy", 1);
-    // Same-origin browser calls do not need CORS. Server-to-server API clients
-    // are unaffected, and arbitrary origins must not read authenticated APIs.
-    app.use(cors({ origin: false }));
+    // Browser apps on our public web/status hosts use the dedicated API origin.
+    // Credentialed CORS is explicitly allowlisted; server-to-server clients do
+    // not send Origin and remain unaffected.
+    const corsOrigins = new Set([
+        'https://richxguyy.com',
+        'https://www.richxguyy.com',
+        'https://ws-checker.richxguyy.com',
+        'https://status.richxguyy.com',
+        'https://api.richxguyy.com',
+        'https://theblaze-checkers-hub.onrender.com',
+        'https://wschecker-web.onrender.com',
+    ]);
+    const extraCorsOrigins = String(process.env.CORS_ALLOWED_ORIGINS || '').split(',').map((v) => v.trim()).filter(Boolean);
+    extraCorsOrigins.forEach((origin) => corsOrigins.add(origin.replace(/\/+$/, '')));
+    const corsDelegate = (req, callback) => {
+        const origin = String(req.headers.origin || '');
+        if (origin && corsOrigins.has(origin.replace(/\/+$/, ''))) {
+            return callback(null, {
+                origin,
+                credentials: true,
+                methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+                allowedHeaders: ['Content-Type', 'Authorization', 'X-API-Key', 'X-CSRF-Token'],
+                exposedHeaders: ['Content-Disposition'],
+                maxAge: 600,
+            });
+        }
+        return callback(null, { origin: false, credentials: false });
+    };
+    app.use(cors(corsDelegate));
+    app.use((req, res, next) => {
+        if (req.headers.origin && corsOrigins.has(String(req.headers.origin).replace(/\/+$/, ''))) {
+            res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+            res.setHeader('Access-Control-Allow-Credentials', 'true');
+            res.setHeader('Vary', 'Origin');
+        }
+        next();
+    });
     app.use(express.json({ limit: "15mb" })); // Increased limit for massive DB exports
     app.use((req, res, next) => {
         res.setHeader('X-Content-Type-Options', 'nosniff');

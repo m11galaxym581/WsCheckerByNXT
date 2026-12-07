@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 $ctx = app_context();
-$wsUrl = ws_checker_origin();
+$wsUrl = api_origin();
 
 render_hub_start('Developer API Hub', $ctx, '/api-hub');
 ?>
@@ -12,7 +12,7 @@ render_hub_start('Developer API Hub', $ctx, '/api-hub');
       <h1 class="card-title" style="font-size: 20px;">The Blaze Checkers Hub — REST API Reference</h1>
       <p class="card-subtitle">Authenticated single and batch verification endpoints powered by <span class="mono">BLAZE-</span> API keys</p>
     </div>
-    <a href="<?= e($wsUrl . '/docs') ?>" class="btn btn-primary btn-sm">Open Interactive Explorer</a>
+      <a href="<?= e(ws_checker_origin() . '/docs') ?>" class="btn btn-primary btn-sm">Open Interactive Explorer</a>
   </div>
 
   <div class="crm-kv-list">
@@ -30,7 +30,7 @@ render_hub_start('Developer API Hub', $ctx, '/api-hub');
     </div>
     <div class="crm-kv-row">
       <span class="crm-kv-key">Public Status Feed</span>
-      <span class="crm-kv-val mono">GET <?= e(hub_origin()) ?>/api/public-status</span>
+      <span class="crm-kv-val mono">GET <?= e(api_origin()) ?>/api/public-status</span>
     </div>
   </div>
 </div>

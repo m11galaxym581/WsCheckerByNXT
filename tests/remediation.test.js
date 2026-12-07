@@ -100,10 +100,36 @@ function startApp(dataDir, port) {
 async function waitReady(instance, port) {
     for (let i = 0; i < 100; i++) {
         if (instance.child.exitCode !== null) throw new Error(`App exited during startup:\n${instance.output()}`);
+        let response;
+        try {
+            response = await fetch(`http://127.0.0.1:${port}/api/public-status`);
+        } catch (_) {}
         try {
             const response = await fetch(`http://127.0.0.1:${port}/api/public-status`);
-            if (response.ok) return;
-        } catch (_) {}
+            if (response.ok) {
+                const allowedOrigin = "https://richxguyy.com";
+                const allowed = await fetch(`http://127.0.0.1:${port}/api/public-status`, { headers: { Origin: allowedOrigin } });
+                assert.strictEqual(allowed.headers.get("Access-Control-Allow-Origin"), allowedOrigin);
+                assert.strictEqual(allowed.headers.get("Access-Control-Allow-Credentials"), "true");
+                const preflight = await fetch(`http://127.0.0.1:${port}/api/v1/batch-check`, {
+                    method: "OPTIONS",
+                    headers: {
+                        Origin: allowedOrigin,
+                        "Access-Control-Request-Method": "POST",
+                        "Access-Control-Request-Headers": "authorization,content-type,x-csrf-token",
+                    },
+                });
+                assert.strictEqual(preflight.status, 204);
+                assert.strictEqual(preflight.headers.get("Access-Control-Allow-Origin"), allowedOrigin);
+                assert.strictEqual(preflight.headers.get("Access-Control-Allow-Credentials"), "true");
+                assert.match(preflight.headers.get("Access-Control-Allow-Headers") || "", /authorization/i);
+                const denied = await fetch(`http://127.0.0.1:${port}/api/public-status`, { headers: { Origin: "https://evil.example" } });
+                assert.strictEqual(denied.headers.get("Access-Control-Allow-Origin"), null);
+                return;
+            }
+        } catch (err) {
+            if (err?.code === 'ERR_ASSERTION') throw err;
+        }
         await sleep(100);
     }
     throw new Error(`App did not become ready:\n${instance.output()}`);

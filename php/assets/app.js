@@ -17,8 +17,20 @@
     });
   };
 
+  window.apiOrigin = function () {
+    const configured = String(window.WS_API_BASE_URL || '').replace(/\/+$/, '');
+    return configured || window.location.origin;
+  };
+
+  window.apiUrl = function (url) {
+    const value = String(url || '');
+    if (/^https?:\/\//i.test(value)) return value;
+    return window.apiOrigin() + (value.charAt(0) === '/' ? value : '/' + value);
+  };
+
   window.apiFetch = function (url, opts) {
     const options = Object.assign({}, opts || {});
+    const target = window.apiUrl(url);
     options.credentials = 'same-origin';
     options.headers = Object.assign({}, options.headers || {});
     const method = String(options.method || 'GET').toUpperCase();
@@ -26,7 +38,10 @@
       const csrf = window.getCsrfToken();
       if (csrf) options.headers['X-CSRF-Token'] = csrf;
     }
-    return window.fetch(url, options);
+    if (new URL(target, location.origin).origin !== location.origin && new URL(target, location.origin).pathname.startsWith('/api/')) {
+      options.credentials = 'include';
+    }
+    return window.fetch(target, options);
   };
 
   function stripEmojis(text) {

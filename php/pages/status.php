@@ -670,7 +670,7 @@ if (is_hub_host() || is_status_host()) {
     if (manual && btn) btn.disabled = true;
     if (pill) pill.textContent = 'Syncing...';
     try {
-      var res = await fetch('/api/public-status?t=' + Date.now(), { cache: 'no-store' });
+      var res = await fetch(window.apiUrl('/api/public-status?t=' + Date.now()), { cache: 'no-store' });
       var data = await res.json();
       if (!data || !data.ok) throw new Error('Invalid status');
 
