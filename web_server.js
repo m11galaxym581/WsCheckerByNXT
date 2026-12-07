@@ -85,6 +85,7 @@ function startServer() {
         }
         next();
     });
+    app.get('/healthz', (req, res) => res.json({ ok: true, service: 'theblaze-checkers-api' }));
     app.get('/manifest.json', (req,res)=>res.sendFile(path.join(__dirname,'manifest.json')));
     // Static app assets (logo, PWA icons, favicon) — whitelisted filenames only.
     app.get('/assets/:file', (req, res) => {

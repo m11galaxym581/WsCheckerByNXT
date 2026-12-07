@@ -107,6 +107,9 @@ async function waitReady(instance, port) {
         try {
             const response = await fetch(`http://127.0.0.1:${port}/api/public-status`);
             if (response.ok) {
+                const health = await fetch(`http://127.0.0.1:${port}/healthz`);
+                assert.strictEqual(health.status, 200);
+                assert.strictEqual((await health.json()).ok, true);
                 const allowedOrigin = "https://richxguyy.com";
                 const allowed = await fetch(`http://127.0.0.1:${port}/api/public-status`, { headers: { Origin: allowedOrigin } });
                 assert.strictEqual(allowed.headers.get("Access-Control-Allow-Origin"), allowedOrigin);
