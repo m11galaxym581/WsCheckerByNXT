@@ -340,7 +340,9 @@
       beginPolling();
     } catch (e) {
       setRunningUI(false);
-      window.toast('Network error starting check', 'error');
+      setMetrics(0, nums.length, 0, '--', '--', 'Idle — awaiting targets');
+      const detail = e && e.message ? String(e.message) : 'Failed to fetch';
+      window.toast('Could not start check: ' + detail, 'error');
     }
   };
 
