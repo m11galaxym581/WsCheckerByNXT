@@ -35,6 +35,12 @@ if ($path === '/status.rss') {
     exit;
 }
 
+if (preg_match('#^/incidents/([a-zA-Z0-9_-]+)$#', $path, $matches)) {
+    $incidentId = $matches[1];
+    require __DIR__ . '/pages/incident.php';
+    exit;
+}
+
 if ($path === '/status') {
     $qs = !empty($_SERVER['QUERY_STRING']) ? ('?' . $_SERVER['QUERY_STRING']) : '';
     if (is_status_host()) {

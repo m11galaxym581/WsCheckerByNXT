@@ -376,7 +376,7 @@ if (is_hub_host() || is_status_host()) {
           <div class="inc-item">
             <div class="inc-item-head">
               <div>
-                <div style="font-weight: 600; font-size: 14px; color: var(--text);"><?= e((string)($inc['title'] ?? 'Incident')) ?></div>
+                <a href="<?= e((is_status_host() ? '' : status_origin()) . '/incidents/' . rawurlencode($incId)) ?>" style="font-weight: 600; font-size: 14px; color: var(--text);"><?= e((string)($inc['title'] ?? 'Incident')) ?></a>
                 <div class="small muted" style="margin-top: 3px;">
                   <?= time_local($inc['createdAt'] ?? null, 'datetime-tz') ?>
                   <?php if (!empty($inc['resolvedAt'])): ?>

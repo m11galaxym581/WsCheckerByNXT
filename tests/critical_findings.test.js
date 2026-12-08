@@ -231,7 +231,7 @@ function finding7IncidentAutoResolution() {
     assert.ok(source.includes("function computePlatformHealth(db, { applyIncidents = true } = {})"), "health calculation must support raw node state");
     assert.ok(source.includes("computePlatformHealth(db0, { applyIncidents: false })"), "automatic incident resolution must use node health before incident overlay");
     assert.ok(source.includes("existing.status = \"resolved\""), "automatic node incident must be marked resolved when a node returns");
-    console.log("PASS 7/9 automatic node incidents resolve from real node health");
+    console.log("PASS 7/10 automatic node incidents resolve from real node health");
 }
 
 function finding8ApiHostRouting() {
@@ -240,7 +240,7 @@ function finding8ApiHostRouting() {
     assert.ok(nginx.includes("location = /healthz"), "API host must proxy the Node health probe");
     assert.ok(nginx.includes("location /api/"), "API host must retain the /api prefix");
     assert.ok(nginx.includes("proxy_pass http://127.0.0.1:3001;"), "API host must use the existing internal Node service");
-    console.log("PASS 8/9 dedicated API host routes health and /api to the existing service");
+    console.log("PASS 8/10 dedicated API host routes health and /api to the existing service");
 }
 
 function finding9BrowserApiCsp() {
@@ -252,7 +252,19 @@ function finding9BrowserApiCsp() {
     assert.ok(connectSrc.includes("'self'"), "same-origin API calls must remain allowed");
     assert.ok(connectSrc.includes("https://api.richxguyy.com"), "browser checker calls to the dedicated API origin must be allowed");
     assert.ok(!connectSrc.includes("*"), "CSP must not allow every network origin");
-    console.log("PASS 9/9 browser CSP allows the dedicated API origin without a wildcard");
+    console.log("PASS 9/10 browser CSP allows the dedicated API origin without a wildcard");
+}
+
+function finding10IncidentDetailRoute() {
+    const router = fs.readFileSync(path.join(ROOT, "php/router.php"), "utf8");
+    const status = fs.readFileSync(path.join(ROOT, "php/pages/status.php"), "utf8");
+    const detail = fs.readFileSync(path.join(ROOT, "php/pages/incident.php"), "utf8");
+    assert.ok(router.includes("#^/incidents/([a-zA-Z0-9_-]+)$#"), "incident detail route must accept public incident IDs");
+    assert.ok(status.includes("/incidents/' . rawurlencode($incId)"), "incident list must link to detail pages");
+    assert.ok(detail.includes("incident-detail-shell"), "incident detail page must render the dedicated layout");
+    assert.ok(detail.includes("Affected components"), "incident detail page must show affected components");
+    assert.ok(detail.includes("Updates"), "incident detail page must show incident updates");
+    console.log("PASS 10/10 incident detail route, links, components, and update timeline are present");
 }
 
 async function main() {
@@ -266,7 +278,8 @@ async function main() {
     finding7IncidentAutoResolution();
     finding8ApiHostRouting();
     finding9BrowserApiCsp();
-    console.log("ALL 9 CRITICAL FINDINGS PASSED");
+    finding10IncidentDetailRoute();
+    console.log("ALL 10 CRITICAL FINDINGS PASSED");
 }
 
 main().catch((err) => {
